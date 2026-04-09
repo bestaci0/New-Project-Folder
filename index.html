@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Free Marketplace | Baguio City</title>
+    <style>
+  
+        :root {
+            --purple: #7B2CBF;
+            --purple-light: #f3ebfa;
+            --blue: #1a73e8;
+            --dark: #121212;
+            --gray-text: #666;
+            --border: #eeeeee;
+            --shadow: 0 8px 24px rgba(0,0,0,0.08);
+        }
+
+        * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Inter', sans-serif; }
+        body { background-color: #fff; color: var(--dark); overflow-x: hidden; }
+        
+      
+        header {
+            display: flex; justify-content: space-between; align-items: center;
+            padding: 15px 5%; border-bottom: 1px solid var(--border);
+            position: sticky; top: 0; background: white; z-index: 100;
+        }
+        .logo { font-size: 22px; font-weight: 800; color: var(--purple); text-decoration: none; }
+        nav a { text-decoration: none; color: var(--dark); margin: 0 15px; font-weight: 500; font-size: 14px; }
+        
+   
+        .post-trigger {
+            background: var(--purple); color: white; padding: 10px 20px;
+            border-radius: 8px; text-decoration: none; font-weight: 600; cursor: pointer;
+            border: none; font-size: 14px;
+        }
+
+       
+        .hero {
+            background: linear-gradient(rgba(0,0,0,0.5), rgba(0,0,0,0.5)), 
+                        url('https://images.unsplash.com/photo-1556740734-7f196f790e46?auto=format&fit=crop&w=1200&q=80');
+            background-size: cover; background-position: center;
+            color: white; padding: 80px 5%; text-align: center;
+        }
+        .hero h1 { font-size: 3rem; margin-bottom: 15px; letter-spacing: -1px; }
+        .hero p { max-width: 600px; margin: 0 auto 30px; font-size: 1.1rem; color: #ddd; }
+
+        .container { padding: 60px 5%; }
+        .section-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 40px; }
+        
+        .product-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+            gap: 25px;
+        }
+
+        .card {
+            border: 1px solid var(--border); border-radius: 12px;
+            padding: 16px; transition: all 0.3s ease; cursor: pointer;
+        }
+        .card:hover { transform: translateY(-5px); box-shadow: var(--shadow); }
+        
+        .card-img {
+            width: 100%; aspect-ratio: 1/1; background: #f7f7f7;
+            border-radius: 8px; margin-bottom: 15px;
+            display: flex; align-items: center; justify-content: center; font-size: 50px;
+        }
+        
+        .card-meta { display: flex; justify-content: space-between; margin-bottom: 8px; }
+        .badge { background: #e8f0fe; color: var(--blue); padding: 3px 8px; border-radius: 4px; font-size: 11px; font-weight: 700; }
+        .loc { font-size: 12px; color: var(--gray-text); }
+        .p-title { font-size: 16px; font-weight: 600; margin-bottom: 12px; height: 40px; overflow: hidden; }
+        
+        .price-row { display: flex; justify-content: space-between; align-items: center; }
+        .price { color: var(--purple); font-weight: 800; font-size: 1.2rem; }
+        .buy-btn { background: #000; color: #fff; border: none; padding: 8px 12px; border-radius: 6px; font-size: 12px; cursor: pointer; }
+
+        /* --- CSS-ONLY MODAL LOGIC --- */
+        #modal-toggle { display: none; } /* Hidden checkbox */
+        
+        .modal-overlay {
+            position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(0,0,0,0.6); display: none; /* Hidden by default */
+            justify-content: center; align-items: center; z-index: 1001;
+            backdrop-filter: blur(4px);
+        }
+
+
+        #modal-toggle:checked ~ .modal-overlay { display: flex; }
+
+        .modal-box {
+            background: white; padding: 30px; width: 90%; max-width: 450px;
+            border-radius: 16px; position: relative;
+        }
+        .close-btn { position: absolute; top: 15px; right: 20px; font-size: 24px; cursor: pointer; color: #999; }
+        .modal-box h2 { margin-bottom: 20px; font-size: 22px; color: var(--purple); }
+        .modal-box input, .modal-box select {
+            width: 100%; padding: 12px; margin-bottom: 15px;
+            border: 1px solid #ddd; border-radius: 8px;
+        }
+        .submit-btn {
+            width: 100%; background: var(--purple); color: white; border: none;
+            padding: 14px; border-radius: 8px; font-weight: 700; cursor: pointer;
+        }
+
+        
+        footer { background: var(--dark); color: white; padding: 60px 5% 30px; margin-top: 50px; }
+        .footer-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 40px; border-bottom: 1px solid #333; padding-bottom: 40px; }
+        .footer-col h3 { color: var(--purple); margin-bottom: 20px; }
+        .footer-col p { color: #aaa; margin-bottom: 10px; font-size: 14px; }
+        .bottom { text-align: center; padding-top: 20px; color: #555; font-size: 12px; }
+
+       
+        @media (max-width: 768px) {
+            header { flex-direction: column; gap: 15px; padding: 20px; }
+            .hero h1 { font-size: 2rem; }
+            .product-grid { grid-template-columns: 1fr 1fr; }
+        }
+    </style>
+</head>
+<body>
+
+    <input type="checkbox" id="modal-toggle">
+
+    <header>
+        <a href="#" class="logo">💜 Free Marketplace</a>
+        <nav>
+            <a href="#">Browse</a>
+            <a href="#">About</a>
+            <a href="#">Contact</a>
+        </nav>
+        <label for="modal-toggle" class="post-trigger">+ Post Item</label>
+    </header>
+
+    <section class="hero">
+        <h1>Baguio Community Market</h1>
+        <p>Sustainable shopping at your fingertips. Discover 20+ new items posted today by neighbors in your area.</p>
+        <a href="#browse" class="cta-btn" style="background: white; color: black; padding: 12px 30px; border-radius: 30px; text-decoration: none; font-weight: bold;">View Newest Items</a>
+    </section>
+
+    <main class="container" id="browse">
+        <div class="section-header">
+            <h2>Featured Items</h2>
+        </div>
+
+        <div class="product-grid">
+            <div class="card"><div class="card-img">👕</div><div class="card-meta"><span class="loc">📍 Baguio</span><span class="badge">Good</span></div><p class="p-title">Basic Cotton Tee</p><div class="price-row"><span class="price">₱250</span><button class="buy-btn">View Details</button></div></div>
+            <div class="card"><div class="card-img">📚</div><div class="card-meta"><span class="loc">📍 La Trinidad</span><span class="badge">Used</span></div><p class="p-title">Calculus Textbook</p><div class="price-row"><span class="price">₱400</span><button class="buy-btn">View Details</button></div></div>
+            <div class="card"><div class="card-img">👟</div><div class="card-meta"><span class="loc">📍 Baguio</span><span class="badge">New</span></div><p class="p-title">Running Shoes</p><div class="price-row"><span class="price">₱1,200</span><button class="buy-btn">View Details</button></div></div>
+            <div class="card"><div class="card-img">🎸</div><div class="card-meta"><span class="loc">📍 Itogon</span><span class="badge">Fair</span></div><p class="p-title">Acoustic Guitar</p><div class="price-row"><span class="price">₱2,500</span><button class="buy-btn">View Details</button></div></div>
+            <div class="card"><div class="card-img">🎧</div><div class="card-meta"><span class="loc">📍 Baguio</span><span class="badge">Good</span></div><p class="p-title">Wireless Headphones</p><div class="price-row"><span class="price">₱850</span><button class="buy-btn">View Details</button></div></div>
+            <div class="card"><div class="card-img">🍳</div><div class="card-meta"><span class="loc">📍 Irisan</span><span class="badge">Good</span></div><p class="p-title">Non-stick Frying Pan</p><div class="price-row"><span class="price">₱300</span><button class="buy-btn">View Details</button></div></div>
+            <div class="card"><div class="card-img">🎒</div><div class="card-meta"><span class="loc">📍 Baguio</span><span class="badge">Good</span></div><p class="p-title">Waterproof Backpack</p><div class="price-row"><span class="price">₱600</span><button class="buy-btn">View Details</button></div></div>
+            <div class="card"><div class="card-img">💻</div><div class="card-meta"><span class="loc">📍 Makati (Ship)</span><span class="badge">Used</span></div><p class="p-title">Refurbished Laptop</p><div class="price-row"><span class="price">₱12,000</span><button class="buy-btn">View Details</button></div></div>
+            <div class="card"><div class="card-img">🧸</div><div class="card-meta"><span class="loc">📍 Baguio</span><span class="badge">New</span></div><p class="p-title">Teddy Bear Large</p><div class="price-row"><span class="price">₱350</span><button class="buy-btn">View Details</button></div></div>
+            <div class="card"><div class="card-img">💡</div><div class="card-meta"><span class="loc">📍 Baguio</span><span class="badge">Good</span></div><p class="p-title">Smart Desk Lamp</p><div class="price-row"><span class="price">₱450</span><button class="buy-btn">View Details</button></div></div>
+            <div class="card"><div class="card-img">🛹</div><div class="card-meta"><span class="loc">📍 La Trinidad</span><span class="badge">Fair</span></div><p class="p-title">Skateboard Deck</p><div class="price-row"><span class="price">₱900</span><button class="buy-btn">View Details</button></div></div>
+            <div class="card"><div class="card-img">🚲</div><div class="card-meta"><span class="loc">📍 Baguio</span><span class="badge">Used</span></div><p class="p-title">Mountain Bike</p><div class="price-row"><span class="price">₱5,000</span><button class="buy-btn">View Details</button></div></div>
+            <div class="card"><div class="card-img">👓</div><div class="card-meta"><span class="loc">📍 Baguio</span><span class="badge">Good</span></div><p class="p-title">Blue Light Glasses</p><div class="price-row"><span class="price">₱150</span><button class="buy-btn">View Details</button></div></div>
+            <div class="card"><div class="card-img">📸</div><div class="card-meta"><span class="loc">📍 Itogon</span><span class="badge">New</span></div><p class="p-title">Polaroid Camera</p><div class="price-row"><span class="price">₱3,200</span><button class="buy-btn">View Details</button></div></div>
+            <div class="card"><div class="card-img">🪴</div><div class="card-meta"><span class="loc">📍 Irisan</span><span class="badge">Live</span></div><p class="p-title">Snake Plant</p><div class="price-row"><span class="price">₱200</span><button class="buy-btn">View Details</button></div></div>
+            <div class="card"><div class="card-img">🪑</div><div class="card-meta"><span class="loc">📍 Baguio</span><span class="badge">Used</span></div><p class="p-title">Office Chair</p><div class="price-row"><span class="price">₱1,500</span><button class="buy-btn">View Details</button></div></div>
+            <div class="card"><div class="card-img">🧥</div><div class="card-meta"><span class="loc">📍 Baguio</span><span class="badge">Good</span></div><p class="p-title">Denim Jacket</p><div class="price-row"><span class="price">₱450</span><button class="buy-btn">View Details</button></div></div>
+            <div class="card"><div class="card-img">⌚</div><div class="card-meta"><span class="loc">📍 La Trinidad</span><span class="badge">New</span></div><p class="p-title">Digital Watch</p><div class="price-row"><span class="price">₱700</span><button class="buy-btn">View Details</button></div></div>
+            <div class="card"><div class="card-img">🎮</div><div class="card-meta"><span class="loc">📍 Baguio</span><span class="badge">Good</span></div><p class="p-title">Video Game Console</p><div class="price-row"><span class="price">₱8,000</span><button class="buy-btn">View Details</button></div></div>
+            <div class="card"><div class="card-img">🧣</div><div class="card-meta"><span class="loc">📍 Baguio</span><span class="badge">Used</span></div><p class="p-title">Knitted Scarf</p><div class="price-row"><span class="price">₱100</span><button class="buy-btn">View Details</button></div></div>
+        </div>
+    </main>
+
+    <footer>
+        <div class="footer-grid">
+            <div class="footer-col"><h3>Contact</h3><p>📍 Session Rd, Baguio City</p><p>📞 +63 912 345 6789</p></div>
+            <div class="footer-col"><h3>Follow Us</h3><p>Facebook</p><p>Instagram</p></div>
+            <div class="footer-col"><h3>Policy</h3><p>Privacy Policy</p><p>Terms of Service</p></div>
+        </div>
+        <div class="bottom">© 2026 Free Marketplace Baguio Activity. Final Submission.</div>
+    </footer>
+
+    <div class="modal-overlay">
+        <div class="modal-box">
+            <label for="modal-toggle" class="close-btn">&times;</label>
+            <h2>Post a New Item</h2>
+            <p style="font-size: 13px; color: #666; margin-bottom: 20px;">Share your item with the Baguio community.</p>
+            <input type="text" placeholder="Item Name (e.g. Winter Jacket)">
+            <input type="number" placeholder="Price (₱)">
+            <select>
+                <option>Select Condition</option>
+                <option>New</option>
+                <option>Like New</option>
+                <option>Good</option>
+                <option>Fair</option>
+            </select>
+            <input type="text" placeholder="Location (e.g. Session Road)">
+            <button class="submit-btn">Post Now</button>
+        </div>
+    </div>
+
+</body>
+</html>
